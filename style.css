@@ -88,7 +88,7 @@ img { max-width: 100%; display: block; }
 }
 
 /* Hero */
-.hero { padding: 64px 0 72px; }
+.hero { padding: 64px 0 72px; background: linear-gradient(180deg, #fbfaf7 0%, #f4efe6 100%); }
 .hero-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 40px; align-items: center; }
 .eyebrow { color: var(--gold); font-weight: 700; font-size: 13px; letter-spacing: 0.3px; }
 .gold-light { color: var(--gold-light); }
