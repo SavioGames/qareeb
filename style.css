@@ -88,11 +88,10 @@ img { max-width: 100%; display: block; }
 }
 
 /* Hero */
-.hero { padding: 64px 0 72px; background: linear-gradient(180deg, #fbfaf7 0%, #f4efe6 100%); }
+.hero { padding: 64px 0 72px; background: #fbfaf7; }
 .hero-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 40px; align-items: center; }
 .hero-media { display: flex; align-items: center; justify-content: center; }
-.hero-bundle-img { width: 100%; max-width: 680px; height: auto; display: block; border-radius: 16px; }
-.eyebrow { color: var(--gold); font-weight: 700; font-size: 13px; letter-spacing: 0.3px; }
+.hero-bundle-img { width: 100%; max-width: 680px; height: auto; display: block; mix-blend-mode: multiply; -webkit-mask-image: radial-gradient(ellipse 88% 86% at 50% 50%, #000 68%, transparent 100%); mask-image: radial-gradient(ellipse 88% 86% at 50% 50%, #000 68%, transparent 100%); }.eyebrow { color: var(--gold); font-weight: 700; font-size: 13px; letter-spacing: 0.3px; }
 .gold-light { color: var(--gold-light); }
 .hero h1 { font-size: clamp(44px, 6vw, 68px); line-height: 1.15; color: var(--navy); margin: 10px 0 0; }
 .latin { font: 13px Georgia, serif; letter-spacing: 5px; color: var(--gold); margin-bottom: 18px; }
