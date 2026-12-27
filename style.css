@@ -304,3 +304,23 @@ img { max-width: 100%; display: block; }
   .order-panel { padding: 22px 16px; }
   .book-card.featured { transform: none; }
 }
+
+.top-bar {
+  background: var(--navy, #0f293a);
+  color: #fbfaf7;
+  font-size: 13px;
+  padding: 8px 0;
+}
+
+.top-bar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  text-align: center;
+}
+
+.top-bar .sep {
+  color: var(--gold, #c69c53);
+}
