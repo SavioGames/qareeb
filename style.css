@@ -30,9 +30,9 @@ img { max-width: 100%; display: block; }
 .wrap { width: min(1140px, calc(100% - 36px)); margin: 0 auto; }
 .narrow { width: min(860px, 100%); }
 
-/* Top Announcement Bar */
+/* الشريط العلوي */
 .top-bar {
-  background: var(--navy, #102f45);
+  background: var(--navy);
   color: #fbfaf7;
   font-size: 13px;
   padding: 8px 0;
@@ -45,9 +45,9 @@ img { max-width: 100%; display: block; }
   gap: 8px 14px;
   text-align: center;
 }
-.top-bar .sep { color: var(--gold-light, #e5c98f); }
+.top-bar .sep { color: var(--gold-light); }
 
-/* Header */
+/* الهيدر */
 .site-header {
   position: sticky;
   top: 0;
@@ -68,7 +68,7 @@ img { max-width: 100%; display: block; }
 .nav { display: flex; gap: 22px; font-size: 14px; color: var(--muted); }
 .nav a:hover { color: var(--navy); }
 
-/* Buttons */
+/* الأزرار */
 .btn {
   display: inline-flex;
   align-items: center;
@@ -104,10 +104,10 @@ img { max-width: 100%; display: block; }
   cursor: pointer;
 }
 
-/* Hero */
+/* قسم الهيرو */
 .hero {
   padding: 56px 0 68px;
-  background: radial-gradient(circle at 20% 50%, rgba(169, 127, 59, 0.08), transparent 55%), #fbfaf7;
+  background: #f5f1e8;
 }
 .hero-grid {
   display: grid;
@@ -129,9 +129,9 @@ img { max-width: 100%; display: block; }
   max-width: 720px;
   height: auto;
   display: block;
-  mix-blend-mode: multiply;
-  -webkit-mask-image: radial-gradient(ellipse 92% 90% at 50% 50%, #000 74%, transparent 100%);
-  mask-image: radial-gradient(ellipse 92% 90% at 50% 50%, #000 74%, transparent 100%);
+  border-radius: 18px;
+  -webkit-mask-image: radial-gradient(ellipse 98% 96% at 50% 50%, #000 62%, transparent 100%);
+  mask-image: radial-gradient(ellipse 98% 96% at 50% 50%, #000 62%, transparent 100%);
 }
 .hero-offer-box {
   background: #ffffff;
@@ -144,7 +144,7 @@ img { max-width: 100%; display: block; }
 .hero-price {
   font-size: 24px;
   font-weight: 800;
-  color: var(--navy, #102f45);
+  color: var(--navy);
   margin-bottom: 12px;
   display: flex;
   align-items: baseline;
@@ -155,7 +155,7 @@ img { max-width: 100%; display: block; }
 .hero-price span {
   font-size: 13px;
   font-weight: 600;
-  color: var(--muted, #5d6a71);
+  color: var(--muted);
 }
 .hero-offer-box .btn {
   width: 100%;
@@ -181,7 +181,7 @@ img { max-width: 100%; display: block; }
 }
 .hero-pillars li::before { content: "◆ "; color: var(--gold); }
 
-/* Book Cards */
+/* بطاقات الكتب */
 .book-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; align-items: end; }
 .book-card { text-align: center; }
 .book-card.featured { transform: translateY(-10px); }
@@ -213,7 +213,7 @@ img { max-width: 100%; display: block; }
 .book-card h3 { margin: 12px 0 2px; font-size: 16px; color: var(--navy); }
 .book-card span { font-size: 12px; color: var(--muted); }
 
-/* Sections */
+/* الأقسام */
 .section { padding: 78px 0; scroll-margin-top: 72px; }
 .soft { background: var(--soft); }
 .head { text-align: center; max-width: 720px; margin: 0 auto 44px; }
@@ -245,7 +245,7 @@ img { max-width: 100%; display: block; }
 .bridge-item strong { display: block; color: var(--navy); font-size: 17px; margin: 6px 0 8px; }
 .bridge-item p { margin: 0; color: var(--muted); font-size: 14px; }
 
-/* Bundle Box */
+/* صندوق الباقة */
 .bundle-box {
   background: var(--navy);
   color: #fff;
@@ -265,7 +265,7 @@ img { max-width: 100%; display: block; }
 .bundle-item strong { display: block; color: var(--gold-light); font-size: 16px; }
 .bundle-item span { color: #e2eaee; font-size: 13.5px; }
 
-/* Order Form */
+/* نموذج الطلب */
 .order-panel {
   background: var(--surface);
   border: 1px solid var(--border);
@@ -355,7 +355,7 @@ img { max-width: 100%; display: block; }
   font-weight: 700;
 }
 
-/* FAQ & Footer */
+/* الأسئلة والفوتر */
 .faq details { padding: 18px 0; border-bottom: 1px solid var(--border); }
 .faq summary { font-weight: 700; color: var(--navy); cursor: pointer; }
 .faq p { margin: 10px 0 0; color: var(--muted); font-size: 14.5px; }
