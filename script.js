@@ -169,3 +169,47 @@
 
   syncPaymentUI();
 })();
+document.addEventListener("DOMContentLoaded", function () {
+  var copyBtn = document.getElementById("qareebCopyBtn");
+  var walletEl = document.getElementById("qareebWalletNumber");
+  var fileInput = document.getElementById("qareebReceiptInput");
+  var fileLabel = document.getElementById("qareebUploadLabel");
+  var form = document.getElementById("qareebOrderForm");
+  var msgEl = document.getElementById("qareebOrderMsg");
+
+  if (copyBtn && walletEl) {
+    copyBtn.addEventListener("click", function () {
+      var num = walletEl.textContent.trim();
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(num).catch(function () {});
+      }
+      copyBtn.textContent = "تم النسخ ✓";
+      copyBtn.classList.add("copied");
+      setTimeout(function () {
+        copyBtn.textContent = "انسخ الرقم";
+        copyBtn.classList.remove("copied");
+      }, 2500);
+    });
+  }
+
+  if (fileInput && fileLabel) {
+    fileInput.addEventListener("change", function () {
+      if (fileInput.files && fileInput.files.length > 0) {
+        fileLabel.textContent = "تم اختيار الإيصال: " + fileInput.files[0].name;
+      } else {
+        fileLabel.textContent = "ارفع صورة إيصال التحويل";
+      }
+    });
+  }
+
+  if (form && msgEl) {
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      if (!fileInput || !fileInput.files || fileInput.files.length === 0) {
+        msgEl.textContent = "من فضلك ارفع صورة إيصال التحويل أولًا.";
+        return;
+      }
+      msgEl.textContent = "تم استلام الإيصال مبدئيًا، جارٍ تجهيز تأكيد الطلب...";
+    });
+  }
+});
