@@ -108,33 +108,32 @@ img { max-width: 100%; display: block; }
   cursor: pointer;
 }
 
-/* قسم الهيرو */
+/* قسم الهيرو - هوية كحلية قوية */
 .hero {
   padding: 54px 0 68px;
-  background: linear-gradient(180deg, var(--hero-bg) 0%, #fcfbf8 100%);
+  background: linear-gradient(180deg, #0c283a 0%, #12374f 100%);
+  color: #f7f5ef;
 }
-.hero-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
-  gap: 40px;
-  align-items: center;
+.hero h1,
+.hero h2 {
+  color: #f7f5ef;
 }
-.hero-copy,
-.hero-media {
-  min-width: 0;
+.hero .lead {
+  color: #d8e2e8;
 }
-.hero-media {
-  display: flex;
-  align-items: center;
-  justify-content: center;
+.hero .latin {
+  color: #e5c98f;
+}
+.hero-pillars {
+  color: #f7f5ef;
+}
+.hero-pillars li::before {
+  background: rgba(229, 201, 143, 0.2);
+  color: #e5c98f;
 }
 .hero-bundle-img {
-  width: 100%;
-  max-width: 720px;
-  height: auto;
-  display: block;
-  border-radius: 18px;
-  filter: drop-shadow(0 20px 34px rgba(16, 47, 69, 0.14));
+  border: 1px solid rgba(229, 201, 143, 0.35);
+  box-shadow: 0 22px 44px rgba(0, 0, 0, 0.28);
 }
 
 /* بطاقة العرض والزر الإبداعي */
