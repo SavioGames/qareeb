@@ -467,3 +467,136 @@ img { max-width: 100%; display: block; }
   .circles-layout { grid-template-columns: 1fr; }
   .circles-cards { grid-template-columns: 1fr; }
 }
+
+/* ===== Qareeb Single-Column Order Section ===== */
+.qareeb-order-wrap {
+  max-width: 520px;
+  margin: 48px auto;
+  padding: 28px 22px;
+  background: #fbf8f2;
+  border: 1px solid rgba(16, 47, 69, 0.14);
+  border-radius: 18px;
+  box-shadow: 0 14px 36px rgba(16, 47, 69, 0.08);
+  color: #102f45;
+  text-align: center;
+  font-family: inherit;
+}
+
+.qareeb-order-title {
+  margin: 0 0 8px;
+  font-size: 26px;
+  font-weight: 800;
+  color: #102f45;
+}
+
+.qareeb-order-price {
+  margin: 0 0 22px;
+  font-size: 16px;
+  font-weight: 700;
+  color: #a97f3b;
+}
+
+.qareeb-order-steps {
+  margin: 0 0 14px;
+  font-size: 15px;
+  line-height: 1.7;
+  color: #102f45;
+}
+
+.qareeb-copy-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: #ffffff;
+  border: 2px solid #a97f3b;
+  border-radius: 12px;
+  padding: 10px 12px;
+  margin: 0 0 10px;
+}
+
+.qareeb-wallet-number {
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  color: #102f45;
+  direction: ltr;
+  user-select: all;
+}
+
+.qareeb-copy-btn {
+  background: #102f45;
+  color: #f6ead4;
+  border: none;
+  border-radius: 9px;
+  padding: 10px 14px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.qareeb-copy-btn.copied {
+  background: #1f6f4a;
+  color: #ffffff;
+}
+
+.qareeb-recipient-name {
+  margin: 0 0 18px;
+  font-size: 15px;
+  font-weight: 700;
+  color: #102f45;
+}
+
+.qareeb-upload-box {
+  display: block;
+  border: 2px dashed rgba(16, 47, 69, 0.35);
+  background: #ffffff;
+  border-radius: 14px;
+  padding: 18px 14px;
+  margin: 0 0 16px;
+  cursor: pointer;
+}
+
+.qareeb-upload-box input[type="file"] {
+  display: none;
+}
+
+.qareeb-upload-label {
+  display: block;
+  font-size: 15px;
+  font-weight: 700;
+  color: #102f45;
+}
+
+.qareeb-upload-hint {
+  display: block;
+  margin-top: 6px;
+  font-size: 13px;
+  color: #5a6b78;
+}
+
+.qareeb-submit-btn {
+  width: 100%;
+  background: #a97f3b;
+  color: #ffffff;
+  border: none;
+  border-radius: 12px;
+  padding: 15px 18px;
+  font-size: 18px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.qareeb-order-note {
+  margin: 12px 0 0;
+  font-size: 13px;
+  color: #5a6b78;
+}
+
+.qareeb-order-msg {
+  margin: 12px 0 0;
+  font-size: 14px;
+  font-weight: 700;
+  color: #102f45;
+}
