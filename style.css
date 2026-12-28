@@ -416,14 +416,18 @@ img { max-width: 100%; display: block; }
 .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
 
 @media (max-width: 900px) {
-  .hero-grid { grid-template-columns: 1fr; }
-  .grid-3, .bridges, .bundle-grid { grid-template-columns: 1fr; }
+ .hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  gap: 40px;
+  align-items: center;
 }
-@media (max-width: 640px) {
-  .nav { display: none; }
-  .field-row, .radio-group { grid-template-columns: 1fr; }
-  .order-panel { padding: 22px 16px; }
-  .book-card.featured { transform: none; }
+
+@media (max-width: 768px) {
+  .hero-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
 }
 
 .circles-layout {
