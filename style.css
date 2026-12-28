@@ -111,32 +111,26 @@ img { max-width: 100%; display: block; }
 /* قسم الهيرو */
 .hero {
   padding: 54px 0 68px;
-  background: #f5f2eb;
+  background: linear-gradient(180deg, #f5f1e8 0%, #fcfbf8 100%) !important;
+  color: #25343c !important;
 }
-.hero-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
-  gap: 40px;
-  align-items: center;
+.hero h1,
+.hero h2,
+.hero-pillars,
+.hero-pillars li {
+  color: #102f45 !important;
 }
-.hero-copy,
-.hero-media {
-  min-width: 0;
+.hero .lead {
+  color: #5d6a71 !important;
 }
-.hero-media {
-  display: flex;
-  align-items: center;
-  justify-content: center;
+.hero .latin,
+.hero .eyebrow {
+  color: #a97f3b !important;
 }
 .hero-bundle-img {
-  width: 100%;
-  max-width: 720px;
-  height: auto;
-  display: block;
-  border-radius: 0;
-  filter: none;
-  -webkit-mask-image: radial-gradient(ellipse 88% 86% at 50% 50%, #000 72%, rgba(0, 0, 0, 0) 100%);
-  mask-image: radial-gradient(ellipse 88% 86% at 50% 50%, #000 72%, rgba(0, 0, 0, 0) 100%);
+  border: 0 !important;
+  box-shadow: none !important;
+  filter: drop-shadow(0 20px 34px rgba(16, 47, 69, 0.14)) !important;
 }
 
 /* بطاقة العرض والزر الإبداعي */
