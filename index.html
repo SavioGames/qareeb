@@ -278,68 +278,33 @@
     </section>
 
     <!-- 7. نموذج الطلب والدفع -->
-    <section class="section" id="order-section">
-      <div class="wrap narrow">
-        <div class="head">
-          <div class="eyebrow">إتمام الطلب</div>
-          <h2>ابدأ رحلتك مع قريب</h2>
-          <p>
-            الدفع يدوي ومباشر دون بوابات معقدة. اختر وسيلة الدفع المناسبة، وأكمل البيانات لتصلك تفاصيل التسليم.
-          </p>
-        </div>
+    <section id="order-section" class="qareeb-order-wrap" dir="rtl">
+  <h2 class="qareeb-order-title">إتمام الطلب</h2>
+  <p class="qareeb-order-price">349 ج.م — الكتب الثلاثة + دفتر المتابعة + بطاقة الإهداء</p>
 
-        <div class="order-panel">
-          <div class="payment-info">
-            <h3>تعليمات الدفع السريع</h3>
-            <p><strong>InstaPay:</strong> حوّل قيمة الباقة إلى الحساب المعتمد (يُحدّث في لوحة البيانات)، ثم ارفع صورة إثبات التحويل في النموذج.</p>
-            <p><strong>WhatsApp:</strong> إذا رغبت في الاستفسار أو إتمام التنسيق مباشرة قبل التحويل، اختر WhatsApp ولن يُطلب منك رفع إيصال الآن.</p>
-          </div>
+  <p class="qareeb-order-steps">
+    حوّل المبلغ (349 ج.م) إلى هذا الرقم عبر إنستا باي أو محفظة إلكترونية (نفس الرقم)
+  </p>
 
-          <form id="orderForm" class="order-form" novalidate>
-            <div class="field">
-              <label for="fullName">الاسم الكامل <span class="req">*</span></label>
-              <input id="fullName" name="fullName" type="text" required placeholder="مثال: أحمد أمين">
-            </div>
+  <div class="qareeb-copy-box">
+    <span id="qareebWalletNumber" class="qareeb-wallet-number">010XXXXXXXX</span>
+    <button type="button" id="qareebCopyBtn" class="qareeb-copy-btn">انسخ الرقم</button>
+  </div>
 
-            <div class="field-row">
-              <div class="field">
-                <label for="whatsapp">رقم الهاتف أو الواتساب <span class="req">*</span></label>
-                <input id="whatsapp" name="whatsapp" type="tel" required placeholder="مثال: 010XXXXXXXX أو +2010XXXXXXXX">
-              </div>
-              <div class="field">
-                <label for="email">البريد الإلكتروني <span class="req">*</span></label>
-                <input id="email" name="email" type="email" required placeholder="name@example.com">
-              </div>
-            </div>
+  <p class="qareeb-recipient-name">الاسم الذي سيظهر لك: Ahmed G****</p>
 
-            <fieldset class="field radio-group">
-              <legend>وسيلة الدفع <span class="req">*</span></legend>
-              <label class="radio-card">
-                <input type="radio" name="paymentMethod" value="instapay" checked>
-                <span>
-                  <strong>InstaPay</strong>
-                  <small>تحويل فوري مع رفع صورة إثبات التحويل</small>
-                </span>
-              </label>
-              <label class="radio-card">
-                <input type="radio" name="paymentMethod" value="whatsapp">
-                <span>
-                  <strong>التواصل عبر WhatsApp</strong>
-                  <small>تنسيق مباشر دون إرفاق إيصال في هذه الخطوة</small>
-                </span>
-              </label>
-            </fieldset>
+  <form id="qareebOrderForm">
+    <label for="qareebReceiptInput" class="qareeb-upload-box">
+      <input type="file" id="qareebReceiptInput" accept="image/*,.pdf" required>
+      <span id="qareebUploadLabel" class="qareeb-upload-label">ارفع صورة إيصال التحويل</span>
+      <span class="qareeb-upload-hint">PNG أو JPG أو PDF</span>
+    </label>
 
-            <div class="field" id="proofField">
-              <label for="proofFile">رفع صورة إثبات التحويل (InstaPay) <span class="req">*</span></label>
-              <div class="upload-box">
-                <input id="proofFile" name="proofFile" type="file" accept="image/jpeg,image/png,image/webp">
-                <div class="upload-ui">
-                  <span id="fileNameText">لم يتم اختيار صورة بعد (JPG, PNG, WEBP — بحد أقصى 5 ميجابايت)</span>
-                  <button type="button" class="btn-mini" id="changeFileBtn">اختيار / تغيير الصورة</button>
-                </div>
-              </div>
-            </div>
+    <button type="submit" class="qareeb-submit-btn">اطلب الآن</button>
+    <p id="qareebOrderMsg" class="qareeb-order-msg" aria-live="polite"></p>
+    <p class="qareeb-order-note">يتم تأكيد الطلب وإرسال روابط الباقة فور مراجعة الإيصال.</p>
+  </form>
+</section>
 
             <div class="field notice-box" id="whatsappNotice" hidden>
               <strong>الخطوة التالية عبر WhatsApp:</strong>
