@@ -111,7 +111,7 @@ img { max-width: 100%; display: block; }
 /* قسم الهيرو */
 .hero {
   padding: 54px 0 68px;
-  background: linear-gradient(180deg, var(--hero-bg) 0%, #fcfbf8 100%);
+  background: #f5f2eb;
 }
 .hero-grid {
   display: grid;
@@ -133,8 +133,10 @@ img { max-width: 100%; display: block; }
   max-width: 720px;
   height: auto;
   display: block;
-  border-radius: 18px;
-  filter: drop-shadow(0 20px 34px rgba(16, 47, 69, 0.14));
+  border-radius: 0;
+  filter: none;
+  -webkit-mask-image: radial-gradient(ellipse 88% 86% at 50% 50%, #000 72%, rgba(0, 0, 0, 0) 100%);
+  mask-image: radial-gradient(ellipse 88% 86% at 50% 50%, #000 72%, rgba(0, 0, 0, 0) 100%);
 }
 
 /* بطاقة العرض والزر الإبداعي */
