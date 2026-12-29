@@ -111,7 +111,7 @@ img { max-width: 100%; display: block; }
 /* قسم الهيرو */
 .hero {
   padding: 54px 0 68px;
-  background: linear-gradient(180deg, #f5f1e8 0%, #fcfbf8 100%);
+  background: #f4f1e8;
   color: var(--ink);
 }
 .hero-grid {
