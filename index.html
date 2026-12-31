@@ -91,6 +91,11 @@ form input[type=text],form input[type=tel],form input[type=email]{width:100%;pad
 .pay label{border:1.5px solid #D9CBA6;border-radius:12px;padding:12px;text-align:center;cursor:pointer;margin:0;background:#fff}
 .pay input{accent-color:var(--gold2)}
 .transfer{background:#FFF8E6;border:1px dashed var(--gold2);border-radius:12px;padding:14px;margin-top:16px;font-size:15px;text-align:center}
+.paybox{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;margin:10px auto;background:#fff;border:2px solid var(--gold2);border-radius:12px;padding:12px 16px;max-width:440px}
+.paybox .paynum{font-size:28px;font-weight:900;letter-spacing:1px;color:var(--navy,#12263A);direction:ltr}
+.copybtn{background:linear-gradient(180deg,#DDB25E,var(--gold));color:#231A05;font-weight:800;font-size:16px;padding:10px 22px;border-radius:50px;border:0;cursor:pointer;font-family:'Cairo','Segoe UI',Tahoma,sans-serif}
+.copybtn:active{transform:scale(.97)}
+.copybtn.copied{background:linear-gradient(180deg,#27C463,var(--green));color:#fff}
 .summary{border-top:1px dashed #D9CBA6;margin-top:18px;padding-top:14px;display:flex;justify-content:space-between;align-items:center}
 form .btn{width:100%;margin-top:18px;background:linear-gradient(180deg,#27C463,var(--green));color:#fff;box-shadow:0 8px 22px rgba(31,168,85,.35)}
 .note{font-size:13.5px;color:var(--mut);text-align:center;margin-top:12px}
@@ -396,14 +401,14 @@ footer img{width:64px;height:64px}
         <label><input type="radio" name="payment" value="إنستاباي" checked> إنستاباي</label>
         <label><input type="radio" name="payment" value="محفظة إلكترونية"> محفظة إلكترونية</label>
       </div>
-      <div class="transfer">حوّل <b>349 جنيهًا</b> إلى الرقم: <b id="payNumber">[رقم التحويل يضاف عند الإطلاق]</b><br>الاسم الظاهر: <b>Ahmed G****</b> — نفس الرقم للإنستاباي والمحفظة</div>
+      <div class="transfer">حوّل <b>349 جنيهًا</b> إنستاباي أو محفظة إلكترونية إلى الرقم:<div class="paybox"><span class="paynum" id="payNumber">01029336089</span><button type="button" class="copybtn" id="copyNumber">انسخ الرقم</button></div>الاسم الظاهر: <b>Ahmed G****</b> — نفس الرقم للإنستاباي والمحفظة</div>
       <label for="receipt">صورة إيصال التحويل (اختياري هنا)</label>
       <input type="file" id="receipt" accept="image/*">
       <p class="note" style="text-align:right">واتساب لا يقبل الإرفاق التلقائي من رابط، فسترفق الصورة بنفسك داخل المحادثة بعد فتحها.</p>
       <div class="summary"><span>الباقة الكاملة: 3 كتب + دفتر المتابعة + بطاقة الإهداء</span><span class="price" style="font-size:28px">349 <small>جنيهًا</small></span></div>
       <button class="btn" type="submit">إرسال الطلب وفتح واتساب</button>
       <p class="err" id="formError"></p>
-      <p class="note">للدعم والاستفسارات قبل الطلب أو بعده، تواصل معنا على واتساب.</p>
+      <p class="note">للدعم والاستفسارات قبل الطلب أو بعده، <a href="https://wa.me/201029336089" target="_blank" rel="noopener">تواصل معنا على واتساب</a>.</p>
     </form>
   </div>
 </section>
@@ -416,7 +421,7 @@ footer img{width:64px;height:64px}
 
 <script>
 /* ===== إعدادات الإطلاق: عدّل هذين المتغيرين فقط ===== */
-const QAREEB_WHATSAPP_NUMBER = "[رقم الواتساب]"; // مثال: "2010xxxxxxxx" بصيغة دولية دون +
+const QAREEB_WHATSAPP_NUMBER = "201029336089"; // صيغة دولية داخلية لروابط wa.me فقط
 const QAREEB_SHEET_WEBAPP_URL = "[رابط Google Apps Script Web App]"; // رابط /exec بعد نشر السكربت
 /* ===================================================== */
 
@@ -428,6 +433,35 @@ const QAREEB_SHEET_WEBAPP_URL = "[رابط Google Apps Script Web App]"; // را
   function showError(msg) {
     err.textContent = msg;
     err.style.display = "block";
+  }
+
+  var copyBtn = document.getElementById("copyNumber");
+  if (copyBtn) {
+    copyBtn.addEventListener("click", function () {
+      var num = document.getElementById("payNumber").textContent.trim();
+      function done() {
+        copyBtn.textContent = "تم النسخ ✓";
+        copyBtn.classList.add("copied");
+        setTimeout(function () {
+          copyBtn.textContent = "انسخ الرقم";
+          copyBtn.classList.remove("copied");
+        }, 2000);
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(num).then(done).catch(function () { fallback(); });
+      } else { fallback(); }
+      function fallback() {
+        var ta = document.createElement("textarea");
+        ta.value = num;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand("copy"); } catch (ex) {}
+        document.body.removeChild(ta);
+        done();
+      }
+    });
   }
 
   form.addEventListener("submit", function (e) {
